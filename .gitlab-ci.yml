@@ -1,0 +1,4 @@
+include:
+  - project: DevSecOps/ci-templates
+    file:
+     - pipelines/semver.dev.yml

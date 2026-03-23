@@ -1,0 +1,14 @@
+[project]
+name = "dashboard-builder-backend"
+version = "0.1.0"
+description = "Backend Code for the Dashboard builder"
+readme = "README.md"
+authors = [
+    { name = "Gieseler, Dr. Jan (TD-X)", email = "Jan.Gieseler@iav.de" }
+]
+requires-python = ">=3.13"
+dependencies = []
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
