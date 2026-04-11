@@ -87,6 +87,33 @@ def build_age_index_histogram_data(
     }
 
 
+def build_numeric_histogram_data(
+    df: pd.DataFrame,
+    column: str,
+    bins: int = 50,
+) -> dict[str, Any]:
+    values = np.asarray(df[column], dtype=float)
+    values = values[np.isfinite(values)]
+
+    if values.size == 0:
+        return {
+            "bin_edges": [],
+            "bin_centers": [],
+            "series": [],
+            "meta": {"kind": f"{column}_histogram", "bins": bins},
+        }
+
+    edges = np.histogram_bin_edges(values, bins=bins)
+    centers = (edges[:-1] + edges[1:]) / 2.0
+    counts, _ = np.histogram(values, bins=edges)
+
+    return {
+        "bin_edges": _to_list(edges),
+        "bin_centers": _to_list(centers),
+        "series": [{"name": column, "counts": _to_list(counts)}],
+        "meta": {"kind": f"{column}_histogram", "bins": bins},
+    }
+
 def build_timestamp_histogram_data(
     fails_df: pd.DataFrame,
     censors_df: pd.DataFrame,

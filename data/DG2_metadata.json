@@ -1,0 +1,102 @@
+{
+  "num_units": 10000,
+  "num_fails": 100,
+  "with_replacement": false,
+  "stop_with_failure_event": false,
+  "seed": 42,
+  "timestamp_today": null,
+  "timestamp_created": "2025-12-11T09:57:21.330383",
+  "aging_rate_sampler": {
+    "type": "MixtureSampler",
+    "attributes": {
+      "mixture_coeffs": [
+        0.3,
+        0.7
+      ],
+      "components": [
+        {
+          "type": "LogNormalSampler",
+          "attributes": {
+            "mu": 20.0,
+            "sigma": 10.0
+          }
+        },
+        {
+          "type": "LogNormalSampler",
+          "attributes": {
+            "mu": 83.0,
+            "sigma": 26.5
+          }
+        }
+      ]
+    }
+  },
+  "lifetime_sampler": {
+    "type": "MixtureSampler",
+    "attributes": {
+      "mixture_coeffs": [
+        0.01,
+        0.02,
+        0.06,
+        0.91
+      ],
+      "components": [
+        {
+          "type": "WeibullSampler",
+          "attributes": {
+            "scale": 25000.0,
+            "shape": 5.0
+          }
+        },
+        {
+          "type": "WeibullSampler",
+          "attributes": {
+            "scale": 150000.0,
+            "shape": 2.0
+          }
+        },
+        {
+          "type": "WeibullSampler",
+          "attributes": {
+            "scale": 525000.0,
+            "shape": 6.0
+          }
+        },
+        {
+          "type": "WeibullSampler",
+          "attributes": {
+            "scale": 3000000.0,
+            "shape": 10.0
+          }
+        }
+      ]
+    }
+  },
+  "production_date_sampler": {
+    "type": "MixtureSampler",
+    "attributes": {
+      "mixture_coeffs": [
+        0.2,
+        0.8
+      ],
+      "components": [
+        {
+          "type": "UniformSampler",
+          "attributes": {
+            "min_value": 0,
+            "max_value": 365
+          }
+        },
+        {
+          "type": "UniformSampler",
+          "attributes": {
+            "min_value": 366,
+            "max_value": 730
+          }
+        }
+      ]
+    }
+  },
+  "eos_offset_days": 1389.4640843397483,
+  "timestamp_prod_start": "2020-01-01"
+}

@@ -61,3 +61,6 @@ release/*
 !release/ps_scripts/*.ps1
 !release/.pyupdater/config.pyu
 MANIFEST
+
+# Frontend test directory
+/testfrontend/
